@@ -125,7 +125,7 @@ export default function HomePage() {
               Your 2026 UPI story, wrapped.
             </h1>
             <p className="max-w-lg text-sm leading-relaxed text-[#9A9AA3] sm:text-base">
-              Turn your PhonePe, Paytm, or Google Pay statement into 4 shareable 9:16 story cards—all themes and HD PNG exports free, supported by ads.
+              Turn your PhonePe, Paytm, or Google Pay statement into 4 shareable 9:16 story cards—all themes and HD PNG exports free.
             </p>
           </section>
 
@@ -223,6 +223,11 @@ export default function HomePage() {
 
           {/* Ad Banner Slot */}
           <AdBanner />
+
+          <p className="px-2 text-center text-[11px] leading-relaxed text-[#8E8E98]">
+            Independent fan project. Not affiliated with, endorsed by, or sponsored by NPCI, PhonePe, Paytm, Google Pay, or Spotify.
+            All names belong to their respective owners.
+          </p>
         </div>
       )}
 
