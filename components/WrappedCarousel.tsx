@@ -6,19 +6,16 @@ import {
   ChevronRight,
   Download,
   Layers,
-  Lock,
   RotateCcw,
-  Sparkles,
 } from 'lucide-react';
 import { toPng } from 'html-to-image';
 import { CARD_THEMES, THEME_LIST } from '@/lib/themes';
 import { CardThemeId, WrappedStats } from '@/lib/types';
+import { AdBanner } from './AdBanner';
 import { WrappedCardCanvas } from './WrappedCardCanvas';
 
 interface WrappedCarouselProps {
   stats: WrappedStats;
-  isUnlocked: boolean;
-  onOpenUnlock: () => void;
   onReset: () => void;
 }
 
@@ -29,12 +26,7 @@ const CARD_TITLES = [
   '2026 Summary Card',
 ];
 
-export function WrappedCarousel({
-  stats,
-  isUnlocked,
-  onOpenUnlock,
-  onReset,
-}: WrappedCarouselProps) {
+export function WrappedCarousel({ stats, onReset }: WrappedCarouselProps) {
   const [activeCard, setActiveCard] = useState<0 | 1 | 2 | 3>(0);
   const [themeId, setThemeId] = useState<CardThemeId>('coral-prism');
   const [exporting, setExporting] = useState<'single' | 'all' | null>(null);
@@ -42,10 +34,6 @@ export function WrappedCarousel({
 
   const exportRefs = useRef<Array<HTMLDivElement | null>>([null, null, null, null]);
   const activeTheme = CARD_THEMES[themeId];
-
-  const handleSelectTheme = (id: CardThemeId) => {
-    setThemeId(id);
-  };
 
   const triggerDownload = (dataUrl: string, filename: string) => {
     const link = document.createElement('a');
@@ -69,10 +57,6 @@ export function WrappedCarousel({
   };
 
   const handleDownloadSingle = async () => {
-    if (!activeTheme.isFree && !isUnlocked) {
-      onOpenUnlock();
-      return;
-    }
     setExportError(null);
     setExporting('single');
     try {
@@ -85,10 +69,6 @@ export function WrappedCarousel({
   };
 
   const handleDownloadAll = async () => {
-    if (!activeTheme.isFree && !isUnlocked) {
-      onOpenUnlock();
-      return;
-    }
     setExportError(null);
     setExporting('all');
     try {
@@ -125,21 +105,20 @@ export function WrappedCarousel({
         </button>
       </div>
 
-      {/* Theme Switcher */}
+      {/* Theme Switcher — All 4 Themes Free */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-[#9A9AA3]">Card Theme</span>
+          <span className="text-xs font-medium text-[#9A9AA3]">Card Theme (All Free)</span>
           <span className="text-xs text-[#B8B8C2]">{activeTheme.name}</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {THEME_LIST.map((t) => {
             const selected = t.id === themeId;
-            const locked = !t.isFree && !isUnlocked;
             return (
               <button
                 key={t.id}
                 type="button"
-                onClick={() => handleSelectTheme(t.id)}
+                onClick={() => setThemeId(t.id)}
                 className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition ${
                   selected
                     ? 'border-[#F5F5F2] bg-[#232329]'
@@ -153,7 +132,6 @@ export function WrappedCarousel({
                 <span className="min-w-0 flex-1 truncate text-xs font-medium text-[#F5F5F2]">
                   {t.name}
                 </span>
-                {locked && <Lock className="h-3 w-3 shrink-0 text-[#9A9AA3]" />}
               </button>
             );
           })}
@@ -194,7 +172,6 @@ export function WrappedCarousel({
                   cardIndex={idx}
                   stats={stats}
                   theme={activeTheme}
-                  isUnlocked={isUnlocked}
                   mode="preview"
                 />
               </div>
@@ -228,14 +205,8 @@ export function WrappedCarousel({
         </div>
       </div>
 
-      {/* Export & Monetization Actions */}
-      <div className="mx-auto max-w-[360px] space-y-2.5">
-        {!activeTheme.isFree && !isUnlocked && (
-          <p className="rounded-xl border border-[#FF6B5B]/30 bg-[#FF6B5B]/10 px-3.5 py-2 text-center text-xs text-[#FFD1C9]">
-            Previewing <strong>{activeTheme.name}</strong>. Unlock Pro (₹49) to export this theme as PNG.
-          </p>
-        )}
-
+      {/* Free Export Actions + Ad Slot */}
+      <div className="mx-auto max-w-[360px] space-y-3">
         {exportError && (
           <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-center text-xs text-red-300">
             {exportError}
@@ -264,16 +235,7 @@ export function WrappedCarousel({
           </button>
         </div>
 
-        {!isUnlocked && (
-          <button
-            type="button"
-            onClick={onOpenUnlock}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF5E5B] to-[#FF9B54] px-4 py-3 font-display text-xs font-bold text-[#141416] shadow-lg transition hover:brightness-105"
-          >
-            <Sparkles className="h-4 w-4" />
-            Remove Watermark &amp; Unlock All 4 Themes (₹49)
-          </button>
-        )}
+        <AdBanner />
       </div>
 
       {/* Hidden 1080x1920 High-Res Export Targets */}
@@ -290,7 +252,6 @@ export function WrappedCarousel({
             cardIndex={idx}
             stats={stats}
             theme={activeTheme}
-            isUnlocked={isUnlocked}
             mode="export"
           />
         ))}

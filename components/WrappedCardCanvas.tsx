@@ -9,12 +9,11 @@ interface WrappedCardCanvasProps {
   cardIndex: 0 | 1 | 2 | 3;
   stats: WrappedStats;
   theme: CardTheme;
-  isUnlocked: boolean;
   mode?: 'preview' | 'export';
 }
 
 export const WrappedCardCanvas = forwardRef<HTMLDivElement, WrappedCardCanvasProps>(
-  function WrappedCardCanvas({ cardIndex, stats, theme, isUnlocked, mode = 'preview' }, ref) {
+  function WrappedCardCanvas({ cardIndex, stats, theme, mode = 'preview' }, ref) {
     const isExport = mode === 'export';
 
     // Scale typography & padding cleanly between 360x640 preview and 1080x1920 export (3x scale)
@@ -520,13 +519,13 @@ export const WrappedCardCanvas = forwardRef<HTMLDivElement, WrappedCardCanvasPro
           )}
         </div>
 
-        {/* Footer / Watermark */}
+        {/* Footer */}
         <div className="relative z-10 flex items-center justify-between pt-2">
           <span
             style={{ color: theme.textMuted, fontSize: s(10, 25) }}
             className="font-medium tracking-tight"
           >
-            {isUnlocked ? 'UPI WRAPPED • 2026' : 'made with upiwrapped2026.vercel.app'}
+            UPI WRAPPED • 2026
           </span>
           <span
             style={{

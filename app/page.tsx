@@ -1,25 +1,22 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   FileUp,
-  Lock,
   ShieldCheck,
   Sparkles,
   SlidersHorizontal,
   Upload,
 } from 'lucide-react';
+import { AdBanner } from '@/components/AdBanner';
 import { ExportGuide } from '@/components/ExportGuide';
 import { ManualModeForm } from '@/components/ManualModeForm';
 import { PasswordModal } from '@/components/PasswordModal';
-import { UnlockModal } from '@/components/UnlockModal';
 import { WrappedCarousel } from '@/components/WrappedCarousel';
 import { buildStatsFromManual, computeWrappedStats } from '@/lib/categorizer';
 import { parseCsvFile, parsePdfFile, PdfPasswordError } from '@/lib/parsers';
 import { getSampleWrappedStats } from '@/lib/sampleData';
 import { ManualInputData, WrappedStats } from '@/lib/types';
-
-const UNLOCK_STORAGE_KEY = 'upi_wrapped_2026_unlocked';
 
 export default function HomePage() {
   const [inputTab, setInputTab] = useState<'upload' | 'manual'>('upload');
@@ -27,31 +24,9 @@ export default function HomePage() {
   const [isDragging, setIsDragging] = useState(false);
   const [isParsing, setIsParsing] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
   const [pendingPdf, setPendingPdf] = useState<{ file: File; error?: string } | null>(null);
-  const [isUnlocked, setIsUnlocked] = useState(false);
-  const [showUnlockModal, setShowUnlockModal] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(UNLOCK_STORAGE_KEY);
-      if (saved === 'true') setIsUnlocked(true);
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
-
-  const handleUnlockConfirm = () => {
-    setIsUnlocked(true);
-    setShowUnlockModal(false);
-    try {
-      window.localStorage.setItem(UNLOCK_STORAGE_KEY, 'true');
-    } catch {
-      // ignore storage errors
-    }
-  };
 
   const processFile = async (file: File, password?: string) => {
     setErrorMsg(null);
@@ -120,21 +95,10 @@ export default function HomePage() {
             </span>
           </div>
 
-          {isUnlocked ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#2CE5B5]/15 px-3 py-1 text-[11px] font-semibold text-[#2CE5B5]">
-              <Sparkles className="h-3 w-3" />
-              Pro Unlocked
-            </span>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setShowUnlockModal(true)}
-              className="inline-flex items-center gap-1 rounded-full border border-[#2A2A32] bg-[#1C1C20] px-3 py-1 text-[11px] font-medium text-[#D4D4DC] transition hover:border-[#FF6B5B]/60"
-            >
-              <Lock className="h-3 w-3 text-[#FF6B5B]" />
-              Unlock ₹49
-            </button>
-          )}
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#2CE5B5]/15 px-3 py-1 text-[11px] font-semibold text-[#2CE5B5]">
+            <Sparkles className="h-3 w-3" />
+            100% Free
+          </span>
         </div>
 
         <div className="flex items-center gap-2 rounded-xl border border-[#2CE5B5]/25 bg-[#2CE5B5]/[0.07] px-3 py-2 text-xs text-[#C7F9EB]">
@@ -148,8 +112,6 @@ export default function HomePage() {
       {stats ? (
         <WrappedCarousel
           stats={stats}
-          isUnlocked={isUnlocked}
-          onOpenUnlock={() => setShowUnlockModal(true)}
           onReset={() => {
             setStats(null);
             setErrorMsg(null);
@@ -163,7 +125,7 @@ export default function HomePage() {
               Your 2026 UPI story, wrapped.
             </h1>
             <p className="max-w-lg text-sm leading-relaxed text-[#9A9AA3] sm:text-base">
-              Turn your PhonePe, Paytm, or Google Pay statement into 4 shareable 9:16 story cards—from late-night biryani runs to your #1 chai spot.
+              Turn your PhonePe, Paytm, or Google Pay statement into 4 shareable 9:16 story cards—all themes and HD PNG exports free, supported by ads.
             </p>
           </section>
 
@@ -258,6 +220,9 @@ export default function HomePage() {
 
           {/* Collapsible 20-Second Export Guide */}
           <ExportGuide />
+
+          {/* Ad Banner Slot */}
+          <AdBanner />
         </div>
       )}
 
@@ -268,14 +233,6 @@ export default function HomePage() {
           errorMessage={pendingPdf.error}
           onSubmit={(pwd) => void processFile(pendingPdf.file, pwd)}
           onClose={() => setPendingPdf(null)}
-        />
-      )}
-
-      {/* Razorpay ₹49 Unlock Modal */}
-      {showUnlockModal && (
-        <UnlockModal
-          onClose={() => setShowUnlockModal(false)}
-          onUnlockConfirm={handleUnlockConfirm}
         />
       )}
     </main>

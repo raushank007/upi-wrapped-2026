@@ -22,7 +22,7 @@ export const CARD_THEMES: Record<CardThemeId, CardTheme> = {
     id: 'neon-contour',
     name: 'Neon Contour',
     tagline: 'Electric lime & cyan',
-    isFree: false,
+    isFree: true,
     bgGradient:
       'radial-gradient(circle at 80% 18%, rgba(212, 255, 0, 0.22), transparent 46%), radial-gradient(circle at 18% 82%, rgba(0, 240, 255, 0.2), transparent 52%), linear-gradient(160deg, #0D1112 0%, #101517 60%, #0A1418 100%)',
     surfaceBg: 'rgba(212, 255, 0, 0.05)',
@@ -39,7 +39,7 @@ export const CARD_THEMES: Record<CardThemeId, CardTheme> = {
     id: 'midnight-glass',
     name: 'Midnight Glass',
     tagline: 'Frosted indigo aura',
-    isFree: false,
+    isFree: true,
     bgGradient:
       'radial-gradient(circle at 20% 20%, rgba(139, 124, 255, 0.34), transparent 52%), radial-gradient(circle at 82% 78%, rgba(56, 189, 248, 0.25), transparent 50%), linear-gradient(160deg, #0E1020 0%, #121528 55%, #0D1829 100%)',
     surfaceBg: 'rgba(255, 255, 255, 0.07)',
@@ -56,7 +56,7 @@ export const CARD_THEMES: Record<CardThemeId, CardTheme> = {
     id: 'mint-silk',
     name: 'Mint Silk',
     tagline: 'Crisp emerald flow',
-    isFree: false,
+    isFree: true,
     bgGradient:
       'radial-gradient(circle at 75% 16%, rgba(44, 229, 181, 0.3), transparent 50%), radial-gradient(circle at 18% 82%, rgba(167, 243, 208, 0.18), transparent 52%), linear-gradient(160deg, #0A1714 0%, #0E1F1B 58%, #091815 100%)',
     surfaceBg: 'rgba(44, 229, 181, 0.06)',
